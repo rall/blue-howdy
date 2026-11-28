@@ -29,7 +29,7 @@ jobs:
           - bazzite-dx-nvidia-gnome-howdy
           - bluefin-howdy
           - bluefin-dx-howdy
-          - bluefin-nvidia-howdy
+          - bluefin-nvidia-open-howdy
           - bluefin-dx-nvidia-open-howdy
         stream: [stable]
 

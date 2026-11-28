@@ -25,7 +25,7 @@ jobs:
           - bazzite-dx-nvidia-gnome
           - bluefin
           - bluefin-dx
-          - bluefin-nvidia
+          - bluefin-nvidia-open
           - bluefin-dx-nvidia-open
         stream:
           - stable
