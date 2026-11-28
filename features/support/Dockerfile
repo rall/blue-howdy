@@ -1,7 +1,7 @@
 ARG BASE_IMAGE=ghcr.io/rall/bluefin-dx-nvidia-open-howdy:gts
 FROM ${BASE_IMAGE}
 
-RUN rpm-ostree install pamtester strace expect && rpm-ostree cleanup -m
+RUN dnf5 -y install pamtester strace expect && dnf5 -y clean all
 
 # Mark mutable state mount points for CI. Docker will back these with named volumes
 # or bind mounts in the workflow, letting us simulate a “reboot” by reusing them.

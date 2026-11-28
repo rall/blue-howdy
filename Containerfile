@@ -67,7 +67,5 @@ RUN printf 'import "/usr/share/ublue-os/just/60-blue-howdy.just"\n' >> /usr/shar
 # If that changes, the build will fail with a missing dependency rather than pulling unverified packages.
 RUN sed -i 's/enabled=1/enabled=0/' /etc/yum.repos.d/terra-mesa.repo 2>/dev/null || true
 
-RUN ostree container commit
-
 # Verify final image and contents are correct.
 RUN bootc container lint
