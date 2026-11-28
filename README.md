@@ -2,15 +2,15 @@
 
 Bluefin and Bazzite images with **Howdy face authentication** pre-installed.
 
-This is an alternative to installing Howdy via `rpm-ostree` yourself. These images include Howdy from the [ronnypfannschmidt/howdy-beta](https://copr.fedorainfracloud.org/coprs/ronnypfannschmidt/howdy-beta/) COPR, which provides Fedora 43 support.
+This is an alternative to installing Howdy via `rpm-ostree` yourself. These images include Howdy from the [starfish/howdy-beta](https://copr.fedorainfracloud.org/coprs/starfish/howdy-beta/) COPR, which provides Fedora 45 support.
 
 ---
 
 ## Available Images
 
-Images are based on Bluefin and Bazzite variants (Fedora 43 / `stable` only):
+Images are based on Bluefin and Bazzite variants (Fedora 45 / `stable` only):
 
-- `bluefin-howdy`, `bluefin-dx-howdy`, `bluefin-nvidia-howdy`, `bluefin-dx-nvidia-open-howdy`
+- `bluefin-howdy`, `bluefin-dx-howdy`, `bluefin-nvidia-open-howdy`, `bluefin-dx-nvidia-open-howdy`
 - `bazzite-howdy`, `bazzite-dx-howdy`, `bazzite-dx-nvidia-howdy`, `bazzite-dx-nvidia-gnome-howdy`
 
 ---

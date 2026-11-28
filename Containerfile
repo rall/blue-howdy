@@ -10,10 +10,10 @@ ARG BASE_IMAGE
 LABEL org.rall.base_image="${BASE_IMAGE}"
 RUN dnf5 -y clean all && dnf5 -y makecache --refresh || true
 
-RUN rpm-ostree install policycoreutils selinux-policy-targeted checkpolicy \
+RUN dnf5 -y install policycoreutils selinux-policy-targeted checkpolicy \
     policycoreutils-python-utils selinux-policy-devel \
     libsepol libsemanage python3-libsemanage v4l-utils && \
-    rpm-ostree cleanup -m
+    dnf5 -y clean all
 
 # Fix NVIDIA suspend/resume on images that ship NVreg_UseKernelSuspendNotifiers=1.
 # The kernel-notifier path handles save/restore internally — a systemd-sleep hook
@@ -66,8 +66,6 @@ RUN printf 'import "/usr/share/ublue-os/just/60-blue-howdy.just"\n' >> /usr/shar
 # Disable the repo entirely — BIB doesn't need it for Anaconda installer packages.
 # If that changes, the build will fail with a missing dependency rather than pulling unverified packages.
 RUN sed -i 's/enabled=1/enabled=0/' /etc/yum.repos.d/terra-mesa.repo 2>/dev/null || true
-
-RUN ostree container commit
 
 # Verify final image and contents are correct.
 RUN bootc container lint
