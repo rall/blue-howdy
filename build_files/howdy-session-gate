@@ -9,16 +9,23 @@
 #
 # Exit 0 → the user already has a graphical session, so this is a lock-screen
 #          unlock (including after suspend/resume): let Howdy try first.
-# Exit 1 → no session yet (fresh boot login): skip pam_howdy.so so the password
-#          is typed and GNOME Keyring / oo7 unlocks from it.
+# Exit 1 → no graphical session yet (fresh boot login): skip pam_howdy.so so
+#          the password is typed and GNOME Keyring / oo7 unlocks from it.
 #
-# Only sessions of class "user" count. The "manager" session (systemd --user)
-# and GDM's own "greeter" session are ignored, so a lingering user manager can't
-# make a fresh login look like an unlock.
+# A session counts only if it belongs to the user, has Class=user and
+# Type=wayland or x11. That ignores the systemd --user "manager" session,
+# GDM's own "greeter" session, and text-console or SSH logins (also
+# Class=user, but Type=tty), so none of them can make the first graphical
+# login look like an unlock. Properties are read with `loginctl show-session`
+# rather than parsing list-sessions columns, which vary between systemd versions.
 
 user="${PAM_USER:-}"
 [ -z "$user" ] && exit 1
 
-# Columns: SESSION UID USER SEAT LEADER CLASS TTY IDLE SINCE
-loginctl list-sessions --no-legend --no-pager 2>/dev/null \
-    | awk -v u="$user" '$3 == u && $6 == "user" { found = 1; exit } END { exit !found }'
+for id in $(loginctl list-sessions --no-legend --no-pager 2>/dev/null | awk '{print $1}'); do
+    props="$(loginctl show-session "$id" -p Name -p Class -p Type 2>/dev/null)" || continue
+    grep -qx "Name=$user" <<<"$props" || continue
+    grep -qx "Class=user" <<<"$props" || continue
+    grep -qxE "Type=(wayland|x11)" <<<"$props" && exit 0
+done
+exit 1
