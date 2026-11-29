@@ -39,7 +39,14 @@ sudo bootc switch ghcr.io/rall/bluefin-dx-nvidia-open-howdy:stable
 
 2. Reboot.
 
-3. Enable Howdy authentication:
+3. Switch again with signature enforcement. The image ships a policy that
+   trusts this repo's `cosign.pub`, so from here on every update is verified:
+
+```bash
+sudo bootc switch --enforce-container-sigpolicy ghcr.io/rall/bluefin-dx-nvidia-open-howdy:stable
+```
+
+4. Enable Howdy authentication:
 
 ```bash
 ujust howdy-enable

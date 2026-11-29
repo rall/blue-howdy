@@ -61,6 +61,13 @@ RUN chmod 0644 /usr/share/ublue-os/just/60-blue-howdy.just
 # Append import to 60-custom.just (both bluefin and bazzite import this file)
 RUN printf 'import "/usr/share/ublue-os/just/60-blue-howdy.just"\n' >> /usr/share/ublue-os/just/60-custom.just
 
+# Trust our own cosign signatures so `bootc switch --enforce-container-sigpolicy`
+# can verify ghcr.io/rall images (same pattern ublue-os uses for its own images).
+COPY cosign.pub /usr/lib/pki/containers/rall.pub
+COPY signing/rall.yaml /etc/containers/registries.d/rall.yaml
+RUN --mount=type=bind,source=signing,target=/signing \
+    python3 /signing/add-policy.py
+
 # Work around BIB depsolve bug (osbuild/bootc-image-builder#1188):
 # BIB can't read file:// GPG keys from inside the container during ISO builds.
 # Disable the repo entirely — BIB doesn't need it for Anaconda installer packages.
