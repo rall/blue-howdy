@@ -39,25 +39,32 @@ sudo bootc switch ghcr.io/rall/bluefin-dx-nvidia-open-howdy:stable
 
 2. Reboot.
 
-3. Enable Howdy authentication:
+3. Switch again with signature enforcement. The image ships a policy that
+   trusts this repo's `cosign.pub`, so from here on every update is verified:
+
+```bash
+sudo bootc switch --enforce-container-sigpolicy ghcr.io/rall/bluefin-dx-nvidia-open-howdy:stable
+```
+
+4. Enable Howdy authentication:
 
 ```bash
 ujust howdy-enable
 ```
 
-4. Pick the right camera:
+5. Pick the right camera:
 
 ```bash
 ujust howdy-camera-picker
 ```
 
-5. Add your face:
+6. Add your face:
 
 ```bash
 sudo howdy add
 ```
 
-6. Test with `sudo -k whoami` — Howdy should authenticate via face recognition.
+7. Test with `sudo -k whoami` — Howdy should authenticate via face recognition.
 
 ---
 

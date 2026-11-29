@@ -1,0 +1,3 @@
+docker:
+  ghcr.io/rall:
+    use-sigstore-attachments: true
