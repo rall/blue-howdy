@@ -17,15 +17,18 @@ Images are based on Bluefin and Bazzite variants (Fedora 45 / `stable` only):
 
 ## Disk Images
 
-Pre-built qcow2 and Anaconda ISO images are available for direct download:
+Pre-built qcow2 images are available for direct download:
 
 **https://images.rosybone.farm**
 
 For example:
 - `https://images.rosybone.farm/bluefin-howdy/stable/qcow2/`
-- `https://images.rosybone.farm/bluefin-howdy/stable/anaconda-iso/`
 
 Images are rebuilt automatically on every container image update.
+
+Anaconda ISO builds are paused (an upstream bootc-image-builder bug with Fedora 45
+derivatives). To install fresh, use the stock Bluefin or Bazzite ISO and then follow
+the Quick Start below to `bootc switch` to a howdy image.
 
 ---
 

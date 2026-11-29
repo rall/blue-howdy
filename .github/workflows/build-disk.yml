@@ -21,7 +21,9 @@ jobs:
       fail-fast: false
       max-parallel: 8
       matrix:
-        disk-type: [qcow2, anaconda-iso]
+        # anaconda-iso paused: image-builder looks up ISO repos by os-release ID
+        # ("bluefin-45") with no ID_LIKE=fedora fallback. Re-add once fixed upstream.
+        disk-type: [qcow2]
         base:
           - bazzite-howdy
           - bazzite-dx-howdy
