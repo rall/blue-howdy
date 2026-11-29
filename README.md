@@ -52,19 +52,19 @@ sudo bootc switch --enforce-container-sigpolicy ghcr.io/rall/bluefin-dx-nvidia-o
 ujust howdy-enable
 ```
 
-4. Pick the right camera:
+5. Pick the right camera:
 
 ```bash
 ujust howdy-camera-picker
 ```
 
-5. Add your face:
+6. Add your face:
 
 ```bash
 sudo howdy add
 ```
 
-6. Test with `sudo -k whoami` — Howdy should authenticate via face recognition.
+7. Test with `sudo -k whoami` — Howdy should authenticate via face recognition.
 
 ---
 
