@@ -30,8 +30,10 @@ RUN if echo "${BASE_IMAGE}" | grep -qi nvidia; then \
 
 COPY selinux/howdy-selinux-setup /usr/libexec/howdy-selinux-setup
 COPY build_files/howdy-pam /usr/libexec/howdy-pam
+COPY build_files/howdy-session-gate /usr/libexec/howdy-session-gate
 RUN chmod 0755 /usr/libexec/howdy-selinux-setup \
-    /usr/libexec/howdy-pam
+    /usr/libexec/howdy-pam \
+    /usr/libexec/howdy-session-gate
 COPY selinux/howdy_dm.te /usr/share/selinux/howdy/howdy_dm.te
 COPY selinux/howdy_dm.fc /usr/share/selinux/howdy/howdy_dm.fc
 COPY systemd/howdy-selinux-install.service /usr/lib/systemd/system/howdy-selinux-install.service

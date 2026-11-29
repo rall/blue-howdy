@@ -1,0 +1,24 @@
+#!/bin/bash
+# howdy-session-gate — decide whether GDM may use Howdy for this auth attempt
+#
+# Called via pam_exec.so from /etc/pam.d/gdm-password-auth-substack
+# (written by `howdy-pam enable`):
+#
+#   auth [success=ok default=1] pam_exec.so quiet /usr/libexec/howdy-session-gate
+#   auth sufficient             pam_howdy.so
+#
+# Exit 0 → the user already has a graphical session, so this is a lock-screen
+#          unlock (including after suspend/resume): let Howdy try first.
+# Exit 1 → no session yet (fresh boot login): skip pam_howdy.so so the password
+#          is typed and GNOME Keyring / oo7 unlocks from it.
+#
+# Only sessions of class "user" count. The "manager" session (systemd --user)
+# and GDM's own "greeter" session are ignored, so a lingering user manager can't
+# make a fresh login look like an unlock.
+
+user="${PAM_USER:-}"
+[ -z "$user" ] && exit 1
+
+# Columns: SESSION UID USER SEAT LEADER CLASS TTY IDLE SINCE
+loginctl list-sessions --no-legend --no-pager 2>/dev/null \
+    | awk -v u="$user" '$3 == u && $6 == "user" { found = 1; exit } END { exit !found }'

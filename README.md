@@ -76,12 +76,12 @@ sudo howdy add
 ### Enable/Disable Howdy
 
 ```bash
-ujust howdy-enable   # Enable Howdy (sudo/polkit)
+ujust howdy-enable   # Enable Howdy (sudo/polkit + GDM unlock)
 ujust howdy-disable  # Disable Howdy
 ujust howdy-status   # Show current status
 ```
 
-Howdy is enabled for sudo and polkit only. GDM (login and lock screen) always uses password authentication, which ensures GNOME Keyring auto-unlocks correctly at boot and after suspend.
+Howdy is used for sudo, polkit and unlocking the GDM lock screen (including after suspend). The first login after boot always asks for your password, so GNOME Keyring unlocks from it.
 
 ### Camera Configuration
 
@@ -101,11 +101,11 @@ To manage the IR emitter service manually: `sudo systemctl enable|disable|status
 
 ## How It Works
 
-Howdy is configured in PAM via `system-auth` only (sudo/polkit), not `password-auth` (GDM). This means:
+`howdy-pam enable` configures Howdy in two places; `password-auth` itself is never patched:
 
-- **sudo/polkit**: Face authentication via Howdy
-- **GDM login and lock screen**: Always password — GNOME Keyring auto-unlocks correctly
-- **No suspend/resume workarounds needed** — Howdy never runs during GDM auth
+- **sudo/polkit** (`system-auth`): face authentication via Howdy
+- **GDM lock screen** (`/etc/pam.d/gdm-password-auth-substack`, an override of the vendor file in `/usr/lib/pam.d`): a session gate (`/usr/libexec/howdy-session-gate`) lets Howdy run only if you already have a logged-in session — i.e. when unlocking, including after suspend/resume. Password still works as a fallback.
+- **GDM boot login**: no session exists yet, so the gate skips Howdy and you type your password — GNOME Keyring unlocks from it.
 
 A systemd path unit (`howdy-pam.path`) watches for authselect changes and re-applies the Howdy PAM line automatically, so configuration persists across `authselect select` operations. Works correctly on immutable Fedora variants (Silverblue, Kinoite, etc.).
 
