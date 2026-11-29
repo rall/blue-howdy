@@ -1,6 +1,6 @@
 set quiet
 
-# Enable Howdy authentication (sudo/polkit only — GDM always uses password)
+# Enable Howdy authentication (sudo/polkit + GDM unlock; boot login uses password)
 howdy-enable:
     #!/usr/bin/env bash
     set -euo pipefail
@@ -52,7 +52,8 @@ howdy-enable:
         echo "systemd not running, skipping service enable"
     fi
     echo "Howdy authentication enabled."
-    echo "  GDM login/lock:   password (keyring auto-unlocks)"
+    echo "  GDM boot login:   password (keyring unlocks)"
+    echo "  GDM lock/resume:  face recognition, password as fallback"
     echo "  sudo/polkit:      face recognition"
 
 # Disable Howdy authentication
